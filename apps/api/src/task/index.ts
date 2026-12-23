@@ -25,6 +25,7 @@ import {
   validateTaskAssetUploadInput,
   verifyTaskAssetUpload,
 } from "../storage/s3";
+import { boundedRequestBody } from "../utils/bounded-request-body";
 import { normalizeApiServerUrl } from "../utils/openapi-spec";
 import {
   hasWorkspacePermission,
@@ -63,6 +64,7 @@ import updateTaskDescription from "./controllers/update-task-description";
 import updateTaskDueDate from "./controllers/update-task-due-date";
 import updateTaskPriority from "./controllers/update-task-priority";
 import updateTaskRecurrence from "./controllers/update-task-recurrence";
+import updateTaskStartDate from "./controllers/update-task-start-date";
 import updateTaskStatus from "./controllers/update-task-status";
 import updateTaskTitle from "./controllers/update-task-title";
 import {
@@ -99,6 +101,7 @@ import {
   importTasksBody,
   listTasksQuery,
   moveTaskBody,
+  patchTaskBody,
   projectIdParam,
   reorderTasksBody,
   taskParam,
@@ -184,7 +187,9 @@ const bulkUpdateTasksRoute = createRoute({
       "No access to the project, or missing the permission the operation needs",
     ),
     404: errorResponse("No tasks found"),
-    409: errorResponse("Tasks changed projects; retry the operation"),
+    409: errorResponse(
+      "Tasks changed projects, or the confirmed selection or workflow changed",
+    ),
   },
 });
 
@@ -253,8 +258,9 @@ const reorderTasksRoute = createRoute({
   tags: ["Tasks"],
   summary: "Reorder or move cards",
   description:
-    "Atomically update positions and optional column status for cards in one project. Other task fields are preserved.",
+    "Atomically update positions and optional column status for cards in one project. Other task fields are preserved. Each array is limited to 10,000 entries.",
   middleware: [
+    boundedRequestBody(2 * 1024 * 1024),
     workspaceAccess.fromProject("projectId"),
     requireWorkspacePermission({ task: ["update"] }),
     requireEntitlement,
@@ -277,8 +283,9 @@ const reorderTasksRoute = createRoute({
     404: errorResponse(
       "Project not found, or tasks do not belong to the project",
     ),
+    413: errorResponse("Request body exceeds 2 MiB"),
     409: errorResponse(
-      "Board changed or task moved; refresh before reordering",
+      "Board changed, task moved, or the requested status matches more than one destination",
     ),
   },
 });
@@ -415,7 +422,9 @@ const moveTaskRoute = createRoute({
       "No access to the project, or missing task:update permission",
     ),
     404: errorResponse("Task or destination project not found"),
-    409: errorResponse("Task or project moved concurrently; retry the move"),
+    409: errorResponse(
+      "Concurrent move or GitHub issue synchronization. Retry the move shortly.",
+    ),
   },
 });
 
@@ -447,6 +456,40 @@ const updateTaskRoute = createRoute({
       "No access to the project, or missing task:update or task:assign permission",
     ),
     404: errorResponse("Task not found"),
+    409: errorResponse(
+      "Task moved or changed order, or the status matches multiple destinations",
+    ),
+  },
+});
+
+const patchTaskRoute = createRoute({
+  method: "patch",
+  operationId: "patchTask",
+  path: "/{id}",
+  tags: ["Tasks"],
+  summary: "Update a task's start date",
+  description:
+    "Set or clear the start date without changing other fields. This version accepts only startDate.",
+  middleware: [
+    workspaceAccess.fromTask(),
+    requireWorkspacePermission({ task: ["update"] }),
+    requireEntitlement,
+  ] as const,
+  request: {
+    params: taskParam,
+    body: {
+      required: true,
+      content: { "application/json": { schema: patchTaskBody } },
+    },
+  },
+  responses: {
+    200: jsonResponse("The updated task", taskSchema),
+    400: errorResponse("Invalid body or start date after the due date"),
+    403: errorResponse(
+      "No access to the project, or missing task:update permission",
+    ),
+    404: errorResponse("Task not found"),
+    409: errorResponse("Task changed projects. Retry the update."),
   },
 });
 
@@ -549,6 +592,7 @@ const updateTaskStatusRoute = createRoute({
       "No access to the project, or missing task:update permission",
     ),
     404: errorResponse("Task not found"),
+    409: errorResponse("The status matches multiple destinations"),
   },
 });
 
@@ -875,7 +919,8 @@ const task = apiRouter<BaseVariables & { workspaceId: string }>()
     return c.json(tasks, 200);
   })
   .openapi(bulkUpdateTasksRoute, async (c) => {
-    const { taskIds, operation, value } = c.req.valid("json");
+    const { taskIds, operation, value, dueDateTimeZone, expectedColumn } =
+      c.req.valid("json");
     const userId = c.get("userId");
 
     if (!userId) {
@@ -892,8 +937,14 @@ const task = apiRouter<BaseVariables & { workspaceId: string }>()
       });
     }
 
+    if (expectedColumn && expectedColumn.workspaceId !== c.get("workspaceId"))
+      throw new HTTPException(409, {
+        message: "Project changed workspaces. Refresh your selection.",
+      });
     const result = await bulkUpdateTasks({
+      expectedColumn,
       taskIds,
+      dueDateTimeZone,
       operation,
       value,
       userId,
@@ -1065,6 +1116,15 @@ const task = apiRouter<BaseVariables & { workspaceId: string }>()
 
     return c.json(task, 200);
   })
+  .openapi(patchTaskRoute, async (c) => {
+    const task = await updateTaskStartDate({
+      id: c.req.valid("param").id,
+      startDate: c.req.valid("json").startDate,
+      workspaceId: c.get("workspaceId"),
+      currentUserId: c.get("userId"),
+    });
+    return c.json(task, 200);
+  })
   .openapi(exportTasksRoute, async (c) => {
     const { projectId } = c.req.valid("param");
 
@@ -1118,11 +1178,12 @@ const task = apiRouter<BaseVariables & { workspaceId: string }>()
   })
   .openapi(updateTaskDueDateRoute, async (c) => {
     const { id } = c.req.valid("param");
-    const { dueDate = null } = c.req.valid("json");
+    const { dueDate = null, dueDateTimeZone } = c.req.valid("json");
     const currentUserId = c.get("userId");
 
     const task = await updateTaskDueDate({
       id,
+      dueDateTimeZone,
       dueDate: dueDate ? validateAndParseDate(dueDate, "dueDate") : null,
       currentUserId,
     });

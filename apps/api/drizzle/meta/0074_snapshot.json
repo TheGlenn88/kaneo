@@ -1,5 +1,5 @@
 {
-  "id": "b941be7f-d912-472a-9c21-514a82055f11",
+  "id": "0b297faf-a0b9-4ad9-8e67-5752f3d0ca1d",
   "prevId": "716e288c-d826-4603-92c2-f3dd3faf88d4",
   "version": "7",
   "dialect": "postgresql",
@@ -3258,12 +3258,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "email_digest_queued_at": {
-          "name": "email_digest_queued_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -3291,28 +3285,6 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "notification_email_digest_queued_idx": {
-          "name": "notification_email_digest_queued_idx",
-          "columns": [
-            {
-              "expression": "user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "email_digest_queued_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"notification\".\"email_digest_queued_at\" IS NOT NULL",
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -4779,19 +4751,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": false
-        },
-        "email_digest_enabled": {
-          "name": "email_digest_enabled",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "last_email_digest_sent_at": {
-          "name": "last_email_digest_sent_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
         },
         "ntfy_enabled": {
           "name": "ntfy_enabled",

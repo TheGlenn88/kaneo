@@ -45,9 +45,9 @@ function fixture(run) {
       `name: kaneo\nversion: ${chart}\nappVersion: "${pkg}"\n`,
     );
   };
-  const commit = () => {
+  const commit = (message = "fixture") => {
     git("add", ".");
-    git("commit", "--allow-empty", "-m", "fixture");
+    git("commit", "--allow-empty", "-m", message);
     return git("rev-parse", "HEAD");
   };
   try {
@@ -205,4 +205,71 @@ test("semantic-release rejects version drift at verifyRelease before emitting ou
         assert.equal(existsSync(output), false);
       }
     }
+  }));
+
+test("maintenance publishes only 2.53 releases from its exact tip and excludes unreleased main commits", () =>
+  fixture(({ git, commit, first, verify }) => {
+    const branch = "maintenance/2.53";
+    const env = { GITHUB_REF: `refs/heads/${branch}` };
+    const remoteRef = `refs/remotes/origin/${branch}`;
+    const main = commit("unreleased main work");
+    git("update-ref", "refs/remotes/origin/main", main);
+    git("checkout", "-b", branch, first);
+    const stable = commit("previous stable release");
+    git("tag", "v2.52.0", stable);
+    const patch = commit("production patch");
+    git("update-ref", remoteRef, patch);
+
+    const result = verify("planned", "2.53.0", env);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.output, `source_sha=${patch}\n`);
+    assert.notEqual(verify("planned", "2.52.1", env).status, 0);
+    assert.notEqual(verify("planned", "2.54.0", env).status, 0);
+    assert.notEqual(verify("nightly", "", env).status, 0);
+
+    git("checkout", "--detach", first);
+    git("update-ref", remoteRef, first);
+    assert.notEqual(verify("planned", "2.53.0", env).status, 0);
+    git("checkout", branch);
+
+    const advanced = commit();
+    git("update-ref", remoteRef, advanced);
+    git("checkout", "--detach", patch);
+    assert.notEqual(verify("planned", "2.53.0", env).status, 0);
+
+    git("checkout", branch);
+    git("merge", "--no-edit", main);
+    git("update-ref", remoteRef, git("rev-parse", "HEAD"));
+    assert.match(
+      verify("planned", "2.53.0", env).stderr,
+      /Maintenance cannot include main commits outside the v2.52.0 baseline/,
+    );
+  }));
+
+test("2.53 rejects a plugin backport but keeps built-in integrations", () =>
+  fixture(({ dir, git, commit, first, verify }) => {
+    const branch = "maintenance/2.53";
+    const env = { GITHUB_REF: `refs/heads/${branch}` };
+    const remoteRef = `refs/remotes/origin/${branch}`;
+    git("tag", "v2.52.0", first);
+    git("checkout", "-b", branch);
+    mkdirSync(resolve(dir, "apps/api/src/plugins/github"), { recursive: true });
+    writeFileSync(resolve(dir, "apps/api/src/plugins/github/index.ts"), "");
+    git("update-ref", remoteRef, commit("fix built-in integration"));
+    assert.equal(verify("planned", "2.53.0", env).status, 0);
+
+    mkdirSync(resolve(dir, "apps/api/drizzle"), { recursive: true });
+    const sql = resolve(dir, "apps/api/drizzle/0081_new_tables.sql");
+    writeFileSync(sql, 'CREATE TABLE "workspace_plugin" (id text);');
+    git("update-ref", remoteRef, commit("backport a renumbered migration"));
+    assert.match(verify("planned", "2.53.0", env).stderr, /beta plugin system/);
+    rmSync(sql);
+
+    mkdirSync(resolve(dir, "packages/plugin-sdk"), { recursive: true });
+    writeFileSync(resolve(dir, "packages/plugin-sdk/package.json"), "{}");
+    git("update-ref", remoteRef, commit("accidental backport"));
+    const result = verify("planned", "2.53.0", env);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /beta plugin system/);
+    assert.equal(result.output, "");
   }));

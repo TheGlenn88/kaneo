@@ -662,7 +662,7 @@
 			"webhookSecretHintOptional": "O Kaneo assina o corpo da requisição quando um segredo é definido.",
 			"connectWebhook": "Conectar webhook",
 			"eventPreferencesTitle": "Notificar sobre",
-			"eventPreferencesDescription": "Seus próprios comentários, menções e mudanças de status nunca notificam você.",
+			"eventPreferencesDescription": "Você não receberá notificações sobre atribuições, comentários, menções ou mudanças de status que você fizer.",
 			"eventTaskAssignments": "Atribuições",
 			"eventComments": "Comentários e menções",
 			"eventCommentsHint": "Novos comentários nas suas tarefas e qualquer pessoa que @mencionar você.",
@@ -697,7 +697,7 @@
 			"toastRuleRemovedGeneric": "Regra de notificação do espaço de trabalho removida",
 			"channelNotConnected": "Não conectado",
 			"channelOff": "Desativado",
-			"channelsDescription": "As notificações sempre aparecem no Kaneo. Conecte um canal para recebê-las em outro lugar também.",
+			"channelsDescription": "Para receber notificações fora do Kaneo, conecte um canal e configure seus espaços de trabalho abaixo.",
 			"channelsTitle": "Canais",
 			"configure": "Configurar",
 			"configureChannel": "Configurar {{channel}}",
@@ -747,7 +747,7 @@
 			"stopSending": "Parar de enviar",
 			"stopSendingDescription": "As notificações deste espaço de trabalho só aparecerão no Kaneo.",
 			"stopSendingTitle": "Parar de enviar de {{workspaceName}}?",
-			"workspacesDescription": "Escolha quais espaços de trabalho e projetos podem usar seus canais.",
+			"workspacesDescription": "Para receber notificações fora do Kaneo, escolha os canais e salve uma regra para cada espaço de trabalho.",
 			"workspacesTitle": "Espaços de trabalho"
 		},
 		"preferencesPage": {
@@ -1084,7 +1084,9 @@
 			"validation": {
 				"nameRequired": "O nome da função é obrigatório",
 				"nameExists": "Já existe uma função com esse nome",
-				"permissionRequired": "Pelo menos uma permissão deve ser selecionada"
+				"permissionRequired": "Pelo menos uma permissão deve ser selecionada",
+				"nameTooLong": "Role name must be 64 characters or fewer",
+				"noCommas": "Role name may not contain commas"
 			},
 			"toast": {
 				"created": "Função criada",
@@ -1220,7 +1222,8 @@
 			"connect": "Conectar",
 			"configure": "Configurar",
 			"done": "Concluído",
-			"turnedOffByAdmin": "Turned off by an administrator"
+			"turnedOffByAdmin": "Turned off by an administrator",
+			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
 		},
 		"projectVisibility": {
 			"pageTitle": "Visibilidade do projeto",
@@ -1895,7 +1898,8 @@
 			"revokeConfirm": "Revogar feed",
 			"revokeConfirmDescription": "Os apps de calendário que usam este link deixam de receber atualizações. Isso não pode ser desfeito.",
 			"revokeConfirmTitle": "Revogar este feed?",
-			"revoking": "Revogando…"
+			"revoking": "Revogando…",
+			"projectLabel": "{{name}} (apenas neste projeto)"
 		},
 		"invitationEmailFailed": "Invitation saved, but email delivery failed. Check SMTP settings and resend the invitation.",
 		"billing": {
@@ -2847,7 +2851,7 @@
 			"registration": "Registration",
 			"registrationEnabled": "Open registration",
 			"requireEmailVerification": "Require email verification",
-			"requiresSmtp": "Requires SMTP",
+			"requiresSmtp": "Requer SMTP",
 			"signInProviders": "Sign-in providers",
 			"title": "Settings",
 			"toast": {
@@ -2899,6 +2903,43 @@
 			"title": "Webhooks",
 			"url": "URL",
 			"save": "Save"
+		},
+		"tangledIntegration": {
+			"active": "Enable this connection",
+			"baseUrl": "Tangled read API origin",
+			"branchPattern": "Branch naming pattern",
+			"connect": "Connect Tangled",
+			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
+			"disconnectTitle": "Disconnect Tangled?",
+			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
+			"loadError": "Could not load the Tangled connection.",
+			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
+			"outcomeError": "Could not load the latest delivery result.",
+			"outcomeLoading": "Loading the latest delivery result…",
+			"outcomes": {
+				"branchConflict": "The branch is linked to a different task. Review the existing link.",
+				"branchLinked": "A branch was linked to a task.",
+				"branchUnchanged": "The branch link is up to date.",
+				"branchUnmatched": "The branch name does not match this project's pattern.",
+				"prUnsupported": "Pull request events cannot be linked automatically yet.",
+				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
+				"tagIgnored": "Tag updates are not linked to tasks.",
+				"taskNotFound": "No task matches the branch name.",
+				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
+				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
+			},
+			"removed": "Tangled connection removed",
+			"removeError": "Could not disconnect Tangled. Try again.",
+			"repositoryDid": "Repository DID",
+			"repositoryId": "Webhook repository identity (owner DID/name)",
+			"repositoryUrl": "Repository URL",
+			"retry": "Retry",
+			"saved": "Tangled connection saved",
+			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
+			"secret": "Webhook secret",
+			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
+			"webhookUrl": "Webhook URL",
+			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
 		}
 	},
 	"navigation": {
@@ -3149,7 +3190,8 @@
 			},
 			"due_date_reminder": {
 				"title": "Tarefa vence em breve",
-				"content": "{{taskTitle}} vence em {{leadTime}}"
+				"content": "{{taskTitle}} vence em {{leadTime}}",
+				"contentSoon": "O prazo de {{taskTitle}} está próximo"
 			},
 			"task_overdue": {
 				"title": "Tarefa atrasada",
@@ -3607,10 +3649,12 @@
 		"backlog": {
 			"pageTitle": "Backlog de {{name}}",
 			"noTasksToMove": "Nenhuma tarefa planejada para mover",
-			"moveAllConfirm": "Mover todas as {{count}} tarefas planejadas para A Fazer?",
-			"moveAllSuccess": "{{count}} tarefas movidas para A Fazer",
+			"moveAllToColumnConfirm": "Mover todas as tarefas planejadas ({{count}}) para “{{column}}”?",
+			"moveAllToColumnSuccess": "Tarefas movidas para “{{column}}” ({{count}})",
 			"plan": "Planejar",
-			"moveAllTooltip": "Mover todas as planejadas para A Fazer",
+			"moveAllToBoardTooltip": "Mover todas as tarefas planejadas para o quadro",
+			"noOpenColumn": "Antes de mover as tarefas, adicione ao quadro uma coluna aberta com um status exclusivo.",
+			"moveAllChanged": "O backlog ou a coluna de destino mudou. Revise o backlog e tente novamente.",
 			"moveAll": "Mover todas",
 			"addTask": "Adicionar tarefa",
 			"sections": {
@@ -4626,6 +4670,8 @@
 			"signInRejected": "O servidor não aceitou o login.",
 			"tooManyRequests": "Muitas solicitações. Aguarde um momento.",
 			"unreachable": "Não foi possível acessar o servidor. Verifique sua conexão e o endereço do servidor.",
+			"httpsRequired": "Use um endereço HTTPS para entrar com segurança.",
+			"unsupportedImage": "Este formato de imagem não é compatível. Escolha outra imagem.",
 			"uploadFailed": "Falha no envio ({{status}})"
 		},
 		"home": {
@@ -5063,7 +5109,7 @@
 			"selfHosted": "Auto-hospedado",
 			"sendTo": "Enviar para {{email}}",
 			"serverAddress": "Endereço do servidor",
-			"serverAddressHint": "O endereço onde você abre o Kaneo. Use http:// para servidores sem TLS. Se a API estiver em outro host, digite o endereço da API.",
+			"serverAddressHint": "Digite o endereço HTTPS do Kaneo. Se a API estiver em outro servidor, use o endereço HTTPS dela.",
 			"signIn": "Entrar",
 			"signUp": {
 				"name": "Nome",

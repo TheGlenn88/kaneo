@@ -691,7 +691,7 @@
 			"toastRuleSavedGeneric": "Правило уведомлений для рабочей области сохранено",
 			"toastRuleRemovedGeneric": "Правило уведомлений для рабочей области удалено",
 			"eventPreferencesTitle": "Уведомлять меня о",
-			"eventPreferencesDescription": "Ваши собственные комментарии, упоминания и изменения статуса никогда не создают для вас уведомлений.",
+			"eventPreferencesDescription": "Вы не будете получать уведомления о своих назначениях задач, комментариях, упоминаниях и изменениях статуса.",
 			"eventTaskAssignments": "Назначения",
 			"eventComments": "Комментарии и упоминания",
 			"eventCommentsHint": "Новые комментарии к вашим задачам и все, кто @упоминает вас.",
@@ -702,7 +702,7 @@
 			"saveEventPreferences": "Сохранить типы уведомлений",
 			"channelNotConnected": "Не подключён",
 			"channelOff": "Выкл.",
-			"channelsDescription": "Уведомления всегда отображаются в Kaneo. Подключите канал, чтобы получать их и в другом месте.",
+			"channelsDescription": "Чтобы получать уведомления за пределами Kaneo, подключите канал и настройте рабочие области ниже.",
 			"channelsTitle": "Каналы",
 			"configure": "Настроить",
 			"configureChannel": "Настроить {{channel}}",
@@ -755,7 +755,7 @@
 			"stopSending": "Остановить отправку",
 			"stopSendingDescription": "Уведомления из этой рабочей области будут отображаться только в Kaneo.",
 			"stopSendingTitle": "Остановить отправку из {{workspaceName}}?",
-			"workspacesDescription": "Выберите, какие рабочие области и проекты могут использовать ваши каналы.",
+			"workspacesDescription": "Чтобы получать уведомления за пределами Kaneo, выберите каналы и сохраните правило для каждой рабочей области.",
 			"workspacesTitle": "Рабочие области"
 		},
 		"preferencesPage": {
@@ -982,7 +982,8 @@
 			"connect": "Подключить",
 			"configure": "Настроить",
 			"done": "Готово",
-			"turnedOffByAdmin": "Turned off by an administrator"
+			"turnedOffByAdmin": "Turned off by an administrator",
+			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
 		},
 		"projectVisibility": {
 			"pageTitle": "Видимость проекта",
@@ -1494,7 +1495,9 @@
 			"validation": {
 				"nameRequired": "Название роли обязательно",
 				"nameExists": "Роль с таким названием уже существует",
-				"permissionRequired": "Необходимо выбрать хотя бы одно право"
+				"permissionRequired": "Необходимо выбрать хотя бы одно право",
+				"nameTooLong": "Role name must be 64 characters or fewer",
+				"noCommas": "Role name may not contain commas"
 			},
 			"toast": {
 				"created": "Роль создана",
@@ -1913,7 +1916,8 @@
 			"revokeConfirm": "Отозвать фид",
 			"revokeConfirmDescription": "Приложения календаря, использующие эту ссылку, перестанут получать обновления. Это действие нельзя отменить.",
 			"revokeConfirmTitle": "Отозвать этот фид?",
-			"revoking": "Отзыв…"
+			"revoking": "Отзыв…",
+			"projectLabel": "{{name}} (только в этом проекте)"
 		},
 		"invitationEmailFailed": "Invitation saved, but email delivery failed. Check SMTP settings and resend the invitation.",
 		"billing": {
@@ -2903,7 +2907,7 @@
 			"registration": "Registration",
 			"registrationEnabled": "Open registration",
 			"requireEmailVerification": "Require email verification",
-			"requiresSmtp": "Requires SMTP",
+			"requiresSmtp": "Требуется SMTP",
 			"signInProviders": "Sign-in providers",
 			"title": "Settings",
 			"toast": {
@@ -2956,6 +2960,43 @@
 			"title": "Webhooks",
 			"url": "URL",
 			"save": "Save"
+		},
+		"tangledIntegration": {
+			"active": "Enable this connection",
+			"baseUrl": "Tangled read API origin",
+			"branchPattern": "Branch naming pattern",
+			"connect": "Connect Tangled",
+			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
+			"disconnectTitle": "Disconnect Tangled?",
+			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
+			"loadError": "Could not load the Tangled connection.",
+			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
+			"outcomeError": "Could not load the latest delivery result.",
+			"outcomeLoading": "Loading the latest delivery result…",
+			"outcomes": {
+				"branchConflict": "The branch is linked to a different task. Review the existing link.",
+				"branchLinked": "A branch was linked to a task.",
+				"branchUnchanged": "The branch link is up to date.",
+				"branchUnmatched": "The branch name does not match this project's pattern.",
+				"prUnsupported": "Pull request events cannot be linked automatically yet.",
+				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
+				"tagIgnored": "Tag updates are not linked to tasks.",
+				"taskNotFound": "No task matches the branch name.",
+				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
+				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
+			},
+			"removed": "Tangled connection removed",
+			"removeError": "Could not disconnect Tangled. Try again.",
+			"repositoryDid": "Repository DID",
+			"repositoryId": "Webhook repository identity (owner DID/name)",
+			"repositoryUrl": "Repository URL",
+			"retry": "Retry",
+			"saved": "Tangled connection saved",
+			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
+			"secret": "Webhook secret",
+			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
+			"webhookUrl": "Webhook URL",
+			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
 		}
 	},
 	"navigation": {
@@ -3203,7 +3244,8 @@
 			},
 			"due_date_reminder": {
 				"title": "Скоро срок выполнения задачи",
-				"content": "Срок задачи «{{taskTitle}}» наступит через {{leadTime}}"
+				"content": "Срок задачи «{{taskTitle}}» наступит через {{leadTime}}",
+				"contentSoon": "Скоро истекает срок выполнения задачи «{{taskTitle}}»"
 			},
 			"task_overdue": {
 				"title": "Задача просрочена",
@@ -3673,13 +3715,15 @@
 		"backlog": {
 			"pageTitle": "Бэклог / {{name}}",
 			"noTasksToMove": "Нет запланированных задач для перемещения",
-			"moveAllConfirm": "Переместить все {{count}} запланированных задач в «К выполнению»?",
-			"moveAllSuccess_one": "{{count}} задача перемещена в «К выполнению»",
-			"moveAllSuccess_few": "{{count}} задачи перемещены в «К выполнению»",
-			"moveAllSuccess_many": "{{count}} задач перемещено в «К выполнению»",
-			"moveAllSuccess_other": "{{count}} задач перемещено в «К выполнению»",
+			"moveAllToColumnConfirm": "Переместить все запланированные задачи ({{count}}) в колонку «{{column}}»?",
+			"moveAllToColumnSuccess_one": "{{count}} задача перемещена в колонку «{{column}}»",
+			"moveAllToColumnSuccess_few": "{{count}} задачи перемещены в колонку «{{column}}»",
+			"moveAllToColumnSuccess_many": "{{count}} задач перемещено в колонку «{{column}}»",
+			"moveAllToColumnSuccess_other": "{{count}} задач перемещено в колонку «{{column}}»",
 			"plan": "Запланировать",
-			"moveAllTooltip": "Переместить все запланированные в «К выполнению»",
+			"moveAllToBoardTooltip": "Переместить все запланированные задачи на доску",
+			"noOpenColumn": "Прежде чем перемещать задачи, добавьте на доску открытую колонку с уникальным статусом.",
+			"moveAllChanged": "Изменился бэклог или колонка назначения. Проверьте бэклог и повторите попытку.",
 			"moveAll": "Переместить все",
 			"addTask": "Добавить задачу",
 			"sections": {
@@ -3692,7 +3736,7 @@
 				"dueNextWeek": "Срок на следующей неделе",
 				"noDueDate": "Без срока"
 			},
-			"moveAllSuccess": "{{count}} задач перемещено в «К выполнению»"
+			"moveAllToColumnSuccess": "Задачи ({{count}}) перемещены в колонку «{{column}}»"
 		},
 		"sort": {
 			"direction": "Направление",
@@ -4585,6 +4629,7 @@
 		"errors": {
 			"notSignedIn": "Вход не выполнен",
 			"unreachable": "Не удаётся подключиться к серверу. Проверьте соединение и адрес сервера.",
+			"httpsRequired": "Для безопасного входа подключитесь по HTTPS-адресу.",
 			"sessionExpired": "Сессия истекла. Войдите снова.",
 			"forbidden": "У вас нет прав на это действие.",
 			"notFound": "Не найдено.",
@@ -4597,6 +4642,7 @@
 			"deviceFailed": "Не удалось войти с устройства (HTTP {{status}}).",
 			"apiKeyRejected": "Этот API-ключ отклонён.",
 			"signInRejected": "Сервер не принял вход.",
+			"unsupportedImage": "Этот формат изображения не поддерживается. Выберите другое изображение.",
 			"uploadFailed": "Не удалось загрузить ({{status}})"
 		},
 		"signIn": {
@@ -4606,7 +4652,7 @@
 			"captcha": "На этом шаге сервер требует проверку в браузере. Используйте «Продолжить в браузере».",
 			"invalidClient": "Этот сервер не разрешает вход с устройства. Попросите администратора добавить «kaneo-cli» в DEVICE_AUTH_CLIENT_IDS или войдите с паролем или API-ключом.",
 			"serverAddress": "Адрес сервера",
-			"serverAddressHint": "Адрес, по которому вы открываете Kaneo. Для серверов без TLS используйте http://. Если API работает на другом хосте, введите адрес API.",
+			"serverAddressHint": "Введите HTTPS-адрес Kaneo. Если API работает на другом сервере, введите HTTPS-адрес API.",
 			"connect": "Подключиться",
 			"recent": "Недавние",
 			"change": "Изменить",
