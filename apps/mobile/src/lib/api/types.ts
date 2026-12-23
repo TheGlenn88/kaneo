@@ -452,15 +452,3 @@ export type CreateTaskBody = {
   userId?: string | null;
   customFields?: { fieldId: string; value: string }[];
 };
-
-export type UpdateTaskBody = {
-  title: string;
-  description?: string | null;
-  startDate?: string | null;
-  dueDate?: string | null;
-  priority: string;
-  status: string;
-  projectId: string;
-  position: number;
-  userId?: string | null;
-};

@@ -523,15 +523,64 @@
     {
       "idx": 74,
       "version": "7",
-      "when": 1794651213081,
-      "tag": "0074_notification_email_digest",
+      "when": 1795806906994,
+      "tag": "0074_repair_legacy_credential_accounts",
       "breakpoints": true
     },
     {
       "idx": 75,
       "version": "7",
+      "when": 1795859344311,
+      "tag": "0075_unique_workspace_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1795887239165,
+      "tag": "0076_tangled_integration",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1795887239166,
+      "tag": "0077_auth_lifetimes",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1795887239167,
+      "tag": "0078_detached_github_issue",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1795887239168,
+      "tag": "0079_workspace_label_assignments",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1795887239169,
+      "tag": "0080_task_completed_before_archive",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1794651213081,
+      "tag": "0081_notification_email_digest",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
       "when": 1794951209092,
-      "tag": "0075_pinglet_notifications",
+      "tag": "0082_pinglet_notifications",
       "breakpoints": true
     }
   ]

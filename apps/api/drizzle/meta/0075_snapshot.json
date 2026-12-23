@@ -1,6 +1,6 @@
 {
-  "id": "db6c52b0-5179-45ea-86ac-98ada82818e8",
-  "prevId": "b941be7f-d912-472a-9c21-514a82055f11",
+  "id": "304c58a4-d5c9-4d70-a65f-62201ce63c16",
+  "prevId": "0b297faf-a0b9-4ad9-8e67-5752f3d0ca1d",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -3258,12 +3258,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "email_digest_queued_at": {
-          "name": "email_digest_queued_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -3291,28 +3285,6 @@
             }
           ],
           "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "notification_email_digest_queued_idx": {
-          "name": "notification_email_digest_queued_idx",
-          "columns": [
-            {
-              "expression": "user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "email_digest_queued_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"notification\".\"email_digest_queued_at\" IS NOT NULL",
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -3383,17 +3355,23 @@
         }
       },
       "indexes": {
-        "workspace_role_workspaceId_idx": {
-          "name": "workspace_role_workspaceId_idx",
+        "workspace_role_workspace_id_role_uidx": {
+          "name": "workspace_role_workspace_id_role_uidx",
           "columns": [
             {
               "expression": "workspace_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
+            },
+            {
+              "expression": "role",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
             }
           ],
-          "isUnique": false,
+          "isUnique": true,
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -4780,19 +4758,6 @@
           "notNull": true,
           "default": false
         },
-        "email_digest_enabled": {
-          "name": "email_digest_enabled",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "last_email_digest_sent_at": {
-          "name": "last_email_digest_sent_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
         "ntfy_enabled": {
           "name": "ntfy_enabled",
           "type": "boolean",
@@ -4833,31 +4798,6 @@
         },
         "gotify_token": {
           "name": "gotify_token",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "pinglet_enabled": {
-          "name": "pinglet_enabled",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "pinglet_namespace": {
-          "name": "pinglet_namespace",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "pinglet_topic": {
-          "name": "pinglet_topic",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "pinglet_token": {
-          "name": "pinglet_token",
           "type": "text",
           "primaryKey": false,
           "notNull": false
@@ -5183,13 +5123,6 @@
         },
         "gotify_enabled": {
           "name": "gotify_enabled",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "pinglet_enabled": {
-          "name": "pinglet_enabled",
           "type": "boolean",
           "primaryKey": false,
           "notNull": true,
